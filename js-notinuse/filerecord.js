@@ -2,10 +2,7 @@ const { MongoClient } = require("mongodb");
 const { uri, dbname } = require('./settings.json');
 const { spawn } = require('child_process');
 
-const client = new MongoClient(uri, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-});
+const client = new MongoClient(uri);
 
 function getboard(boardId) {
   const board = spawn('node', ['board.js', boardId]);

@@ -2,10 +2,7 @@ const { MongoClient } = require("mongodb");
 const { spawn } = require('child_process');
 const { uri, dbname } = require('./settings.json');
 
-const client = new MongoClient(uri, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-});
+const client = new MongoClient(uri);
 
 function getfilerecord(attachment) {
   const filerecord = spawn('node', ['filerecord.js', attachment._id]);

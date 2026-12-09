@@ -1,10 +1,7 @@
 const { MongoClient } = require("mongodb");
 const { uri, dbname } = require('./settings.json');
 
-const client = new MongoClient(uri, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-});
+const client = new MongoClient(uri);
 
 async function run() {
   try {
